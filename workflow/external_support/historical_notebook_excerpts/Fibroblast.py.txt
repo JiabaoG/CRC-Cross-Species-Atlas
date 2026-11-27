@@ -1,0 +1,179 @@
+# Fibroblast external-support production excerpts
+# Source notebook filename: 06fib_h0907.ipynb
+# Source notebook SHA256: d25de45162a650ad9a87e39c61d0cced0fa2bf246682e834ef70960be355f2d4
+# Physical cell and within-cell line numbers are 1-based.
+# Code selections depend on the earlier notebook state. Stored outputs are omitted.
+
+# C072 L35–81, archived execution count 73
+    # descending expression ranking
+    order = np.argsort(
+        -vals,
+        kind="stable"
+    )
+
+
+    k = min(
+        TOP_RANK,
+        len(order)
+    )
+
+    order = order[:k]
+
+    ranked_cols = cols[
+        order
+    ]
+
+
+    # rank1 -> 1
+    # rank1500 -> 1/1500
+    weights = (
+        (
+            TOP_RANK
+            -
+            np.arange(k)
+        )
+        /
+        TOP_RANK
+    ).astype(
+        np.float32
+    )
+
+
+    scores[i, :] = (
+        weights
+        @
+        membership[
+            ranked_cols,
+            :
+        ]
+    )
+
+
+    scores[i, :] /= (
+        denominators
+    )
+
+# C091 L1–49, archived execution count 93
+# ============================================================
+# Derive rank51-100 scores WITHOUT rescanning expression matrix
+# ============================================================
+
+tail_score_df = pd.DataFrame(
+    index=score_df.index
+)
+
+for gep in GEP_ORDER:
+
+    n50 = int(
+        tail_denominators.loc[
+            tail_denominators["GEP"] == gep,
+            "Top50_n_usable"
+        ].iloc[0]
+    )
+
+    n100 = int(
+        tail_denominators.loc[
+            tail_denominators["GEP"] == gep,
+            "Top100_n_usable"
+        ].iloc[0]
+    )
+
+    ntail = n100 - n50
+
+    s50 = score_df[
+        f"{gep}_Top50_rank1500"
+    ].astype(float)
+
+    s100 = score_df[
+        f"{gep}_Top100_rank1500"
+    ].astype(float)
+
+    stail = (
+        s100 * n100
+        -
+        s50 * n50
+    ) / ntail
+
+    tail_score_df[
+        f"{gep}_Rank51to100_rank1500"
+    ] = stail
+
+
+print("Tail score shape:", tail_score_df.shape)
+
+print(
+    "Global min:",
+
+# C096 L1–29, archived execution count 98
+patient_nonoverlap_rows = []
+
+for gep in GEP_ORDER:
+
+    x = patient_nonoverlap[
+        f"{gep}_Top50_rank1500"
+    ]
+
+    y = patient_nonoverlap[
+        f"{gep}_Rank51to100_rank1500"
+    ]
+
+    rho, p = spearmanr(
+        x,
+        y
+    )
+
+    patient_nonoverlap_rows.append({
+        "GEP": gep,
+        "n_patients": len(x),
+        "Spearman_rho": float(rho),
+        "p_value": float(p)
+    })
+
+
+patient_top50_vs_tail50 = (
+    pd.DataFrame(
+        patient_nonoverlap_rows
+    )
+
+# C097 L1–41, archived execution count 99
+dataset_nonoverlap_rows = []
+
+for ds, g in patient_nonoverlap.groupby(
+    "dataset",
+    observed=True
+):
+
+    n = len(g)
+
+    for gep in GEP_ORDER:
+
+        if n >= 3:
+
+            rho, p = spearmanr(
+                g[
+                    f"{gep}_Top50_rank1500"
+                ],
+                g[
+                    f"{gep}_Rank51to100_rank1500"
+                ]
+            )
+
+        else:
+
+            rho = np.nan
+            p = np.nan
+
+        dataset_nonoverlap_rows.append({
+            "dataset": ds,
+            "n_patients": n,
+            "GEP": gep,
+            "Spearman_rho": rho,
+            "p_value": p,
+            "primary_interpretable_n5":
+                n >= 5
+        })
+
+
+dataset_nonoverlap = pd.DataFrame(
+    dataset_nonoverlap_rows
+)

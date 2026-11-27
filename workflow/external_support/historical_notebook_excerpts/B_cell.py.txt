@@ -1,0 +1,78 @@
+# B_cell external-support production excerpts
+# Source notebook filename: 10human_b0922.ipynb
+# Source notebook SHA256: dedb0f6b2a1f09e23ef0411afe392ee1726e29dabd1018508ad0e31d182e124a
+# Physical cell and within-cell line numbers are 1-based.
+# Code selections depend on the earlier notebook state. Stored outputs are omitted.
+
+# C068 L416–486, archived execution count 79
+X = (
+    X
+    /
+    library[:, None]
+    *
+    1e4
+)
+
+
+X = np.log1p(
+    X
+).astype(
+    np.float32
+)
+
+
+# ============================================================
+# 8. GENE-WISE Z SCORE
+# ============================================================
+
+gene_mean = (
+    X.mean(
+        axis=0,
+        dtype=np.float64
+    )
+)
+
+
+gene_sd = (
+    X.std(
+        axis=0,
+        dtype=np.float64
+    )
+)
+
+
+zero_var = (
+    gene_sd < 1e-8
+)
+
+
+print(
+    "Zero-variance measurable genes:",
+    int(
+        zero_var.sum()
+    )
+)
+
+
+gene_sd[
+    zero_var
+] = 1.0
+
+
+Z = (
+    (
+        X
+        -
+        gene_mean[
+            None,
+            :
+        ]
+    )
+    /
+    gene_sd[
+        None,
+        :
+    ]
+).astype(
+    np.float32
+)

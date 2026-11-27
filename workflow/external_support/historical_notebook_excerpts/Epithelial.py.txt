@@ -1,0 +1,227 @@
+# Epithelial external-support production excerpts
+# Source notebook filename: 09human_epi0917.ipynb
+# Source notebook SHA256: a79dddddc07d15984f5e8591f12079149f6a635c8cb0c33d81f0172a49ac84da
+# Physical cell and within-cell line numbers are 1-based.
+# Code selections depend on the earlier notebook state. Stored outputs are omitted.
+
+# C056 L231–279, archived execution count 67
+# 5. FULL Ensembl -> SYMBOL AGGREGATION MATRIX
+#
+# shape:
+#   28,476 external Ensembl columns
+#       x
+#   28,434 unique symbols
+#
+# Multiple Ensembl columns mapping to same symbol are summed.
+# ============================================================
+
+agg_rows = np.arange(
+    ext.n_vars,
+    dtype=np.int32
+)
+
+
+agg_cols = np.asarray(
+    [
+        symbol_to_position[
+            gene
+        ]
+        for gene in external_symbols_array
+    ],
+    dtype=np.int32
+)
+
+
+agg_values = np.ones(
+    ext.n_vars,
+    dtype=np.float32
+)
+
+
+FULL_SYMBOL_AGG = sp.csr_matrix(
+
+    (
+        agg_values,
+        (
+            agg_rows,
+            agg_cols
+        )
+    ),
+
+    shape=(
+        ext.n_vars,
+        len(
+            unique_external_symbols
+        )
+    )
+
+# C056 L597–708, archived execution count 67
+    # C. Build sparse rank-weight matrix
+    #
+    # Only expressed genes are ranked.
+    #
+    # rankdata(method="average") gives tie-aware ranks,
+    # avoiding arbitrary ordering of genes with equal counts.
+    # --------------------------------------------------------
+
+    weight_rows = []
+    weight_cols = []
+    weight_values = []
+
+
+    for local_i in range(
+        n_chunk
+    ):
+
+        p0 = (
+            X_symbol.indptr[
+                local_i
+            ]
+        )
+
+        p1 = (
+            X_symbol.indptr[
+                local_i + 1
+            ]
+        )
+
+
+        gene_idx = (
+            X_symbol.indices[
+                p0:p1
+            ]
+        )
+
+
+        gene_expr = (
+            X_symbol.data[
+                p0:p1
+            ]
+        )
+
+
+        # sparse matrix should contain mostly positive
+        # entries, but explicitly enforce >0
+        positive = (
+            gene_expr > 0
+        )
+
+
+        gene_idx = (
+            gene_idx[
+                positive
+            ]
+        )
+
+        gene_expr = (
+            gene_expr[
+                positive
+            ]
+        )
+
+
+        if len(
+            gene_expr
+        ) == 0:
+
+            continue
+
+
+        # highest expression -> rank 1
+        ranks = rankdata(
+
+            -gene_expr,
+
+            method="average"
+        )
+
+
+        keep = (
+            ranks
+            <=
+            TOP_RANK
+        )
+
+
+        if not np.any(
+            keep
+        ):
+
+            continue
+
+
+        selected_gene_idx = (
+            gene_idx[
+                keep
+            ]
+        )
+
+
+        selected_ranks = (
+            ranks[
+                keep
+            ]
+        )
+
+
+        weights = (
+            (
+                TOP_RANK
+                -
+
+# C056 L1016–1070, archived execution count 67
+def safe_spearman(
+    x,
+    y
+):
+
+    x = np.asarray(
+        x,
+        dtype=float
+    )
+
+    y = np.asarray(
+        y,
+        dtype=float
+    )
+
+
+    ok = (
+        np.isfinite(x)
+        &
+        np.isfinite(y)
+    )
+
+
+    x = x[
+        ok
+    ]
+
+    y = y[
+        ok
+    ]
+
+
+    if len(
+        x
+    ) < 3:
+
+        return np.nan
+
+
+    if (
+        np.nanstd(
+            x
+        ) == 0
+        or
+        np.nanstd(
+            y
+        ) == 0
+    ):
+
+        return np.nan
+
+
+    return float(
+        spearmanr(
+            x,

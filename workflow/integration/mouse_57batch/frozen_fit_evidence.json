@@ -1,0 +1,41 @@
+{
+  "full_cell_count": 315460,
+  "fit_feature_count": 5000,
+  "latent_dimensions": 30,
+  "registered_batches": 57,
+  "documented_RNA_library_groups": 12,
+  "sample_proxy_groups": 45,
+  "recorded_epochs": 200,
+  "epoch_index_origin": 0,
+  "min_validation_loss": 1400.9097900390625,
+  "min_validation_epoch_index": 33,
+  "last_train_loss": 1425.704345703125,
+  "last_validation_loss": 1416.429443359375,
+  "checkpoint": {
+    "basename": "model.pt",
+    "bytes": 29505984,
+    "sha256": "11978f5fc860f1c7dec33bf89e49e9fee6e020c47441ef13433883543d253b81",
+    "scope": "Archived checkpoint in the 57-batch output directory. Exact training invocation, saved epoch and checkpoint-to-latent inference remain unbound."
+  },
+  "neighbours": {
+    "use_rep": "X_scVI",
+    "n_neighbors": 40,
+    "metric": "cosine",
+    "random_state": 0
+  },
+  "umap": {
+    "min_dist": 0.5,
+    "spread": 1.0,
+    "init_pos": "spectral",
+    "random_state": 0
+  },
+  "unverified_fit_fields": [
+    "ordered HVG selection recipe",
+    "model setup and training entry",
+    "model architecture beyond latent dimensions",
+    "training seed",
+    "fit software versions",
+    "stopping/selection policy",
+    "proof of checkpoint inference into X_scVI"
+  ]
+}

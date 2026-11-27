@@ -1,0 +1,21 @@
+{
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "os": "Windows-10-10.0.19045-SP0",
+  "package_versions": {
+    "anndata": "0.11.4",
+    "scanpy": "1.11.5",
+    "scvi-tools": "1.4.2",
+    "torch": "2.5.1+cu121",
+    "lightning": "2.6.1",
+    "scipy": "1.15.3",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "numba": "0.61.2",
+    "scikit-misc": "0.5.2",
+    "h5py": "3.13.0",
+    "psutil": "7.2.2"
+  },
+  "torch_cuda_build": "12.1",
+  "cudnn": 90100,
+  "gpu_driver": "NVIDIA GeForce RTX 4060 Ti, 621.01, 8188 MiB"
+}

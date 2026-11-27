@@ -1,0 +1,210 @@
+# Endothelial external-support production excerpts
+# Source notebook filename: 08human_endo.ipynb
+# Source notebook SHA256: c4bb43cb527b1e9f03e69537f1d199c04e5aeef0b99a168ef9c9032d842c48ce
+# Physical cell and within-cell line numbers are 1-based.
+# Code selections depend on the earlier notebook state. Stored outputs are omitted.
+
+# C014 L897–1004, archived execution count 17
+            ]
+        )
+
+        values = (
+            X.data[
+                start:end
+            ]
+        )
+
+
+        positive = (
+            values
+            >
+            0
+        )
+
+
+        idx = (
+            idx[
+                positive
+            ]
+        )
+
+        values = (
+            values[
+                positive
+            ]
+        )
+
+
+        if len(
+            values
+        ) == 0:
+
+            continue
+
+
+        n_take = min(
+            top_n,
+            len(
+                values
+            )
+        )
+
+
+        if len(
+            values
+        ) > n_take:
+
+            keep = np.argpartition(
+                values,
+                -n_take
+            )[
+                -n_take:
+            ]
+
+            idx_top = (
+                idx[
+                    keep
+                ]
+            )
+
+            value_top = (
+                values[
+                    keep
+                ]
+            )
+
+        else:
+
+            idx_top = idx
+
+            value_top = values
+
+
+        # sort descending
+        order = np.argsort(
+            value_top,
+            kind="stable"
+        )[
+            ::-1
+        ]
+
+
+        idx_top = (
+            idx_top[
+                order
+            ]
+        )
+
+
+        ranks = np.arange(
+            1,
+            len(
+                idx_top
+            )
+            +
+            1
+        )
+
+
+        weights = (
+            top_n
+            -
+            ranks
+            +
+            1
+        ) / top_n
+
+# C014 L1187–1279, archived execution count 17
+#   (sum Top50 + sum Tail50) / n100
+#
+# therefore:
+#
+#   Tail50 =
+#   (Top100*n100 - Top50*n50) / n_tail
+#
+# This correctly accounts for missing signature genes.
+# ============================================================
+
+scores_tail50 = np.zeros_like(
+    scores50
+)
+
+
+for j, gep in enumerate(
+    score_geps_50
+):
+
+    row = (
+        coverage.loc[
+            coverage[
+                "GEP"
+            ]
+            .eq(
+                gep
+            )
+        ]
+        .iloc[
+            0
+        ]
+    )
+
+
+    n50 = int(
+        row[
+            "n_top50_measurable"
+        ]
+    )
+
+
+    n100 = int(
+        row[
+            "n_top100_measurable"
+        ]
+    )
+
+
+    ntail = (
+        n100
+        -
+        n50
+    )
+
+
+    if ntail <= 0:
+
+        raise ValueError(
+            f"{gep}: no measurable Rank51-100 genes."
+        )
+
+
+    scores_tail50[
+        :,
+        j
+    ] = (
+        (
+            scores100[
+                :,
+                j
+            ]
+            *
+            n100
+        )
+        -
+        (
+            scores50[
+                :,
+                j
+            ]
+            *
+            n50
+        )
+    ) / ntail
+
+
+# numerical tiny negatives can occur through floating arithmetic
+scores_tail50[
+    np.abs(
+        scores_tail50
+    )
+    <
+    1e-8

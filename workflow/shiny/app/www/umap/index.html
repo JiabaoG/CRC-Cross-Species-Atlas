@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title data-i18n="Human and Mouse Cell Atlas | UMAP Explorer">Human and Mouse Cell Atlas | UMAP Explorer</title>
+<link rel="stylesheet" href="../i18n/language.css?v=atlas-ui-v3">
+<script defer src="../i18n/mode.js"></script>
+<script defer src="../i18n/messages.js?v=atlas-ui-v3"></script>
+<script defer src="../i18n/i18n.js?v=atlas-ui-v3"></script>
+<script defer src="atlas-labels.js?v=atlas-ui-v3"></script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css?v=atlas-ui-v3.1">
+<!-- UMAP presentation update -->
+<link rel="stylesheet" href="assets/counts.css?v=atlas-ui-v3">
+<script defer src="nav.js?v=resource-pages-v4"></script>
+<script defer src="assets/points-view.js?v=atlas-ui-v3"></script>
+<script defer src="assets/counts.js?v=atlas-ui-v3"></script>
+<link rel="stylesheet" href="assets/gep-map.css?v=atlas-ui-v3">
+<link rel="stylesheet" href="assets/mmr-map.css?v=atlas-ui-v3">
+<script defer src="assets/mmr-map.js?v=atlas-ui-v3"></script>
+<link rel="stylesheet" href="human-nav.css?v=atlas-ui-v3">
+<script defer src="assets/atlas-release.js?v=atlas-ui-v3"></script>
+<script defer src="assets/public-assets.js"></script>
+<script defer src="assets/public-bootstrap.js?v=atlas-ui-v3"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap atlas-mast-content">
+    <span class="brand"><i aria-hidden="true"></i><span data-i18n="CRC Cross-Species Single-Cell Atlas">CRC Cross-Species Single-Cell Atlas</span></span>
+    <span class="atlas-context" data-i18n="Single-cell atlas">Single-cell atlas</span>
+    <div class="atlas-header-end">
+      <div id="atlas-return" class="atlas-return"></div>
+      <span class="atlas-lang" role="group" data-i18n-aria-label="Language"><button type="button" data-language="en">EN</button><span aria-hidden="true">|</span><button type="button" data-language="zh">中文</button></span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+ <div class="intro"><h1><span data-i18n="Cell atlas">Cell atlas</span> <span>UMAP</span></h1><p data-i18n="View cell types and apply filters in the frozen embedding for each species.">View cell types and apply filters in the frozen embedding for each species.</p></div>
+ <section class="tools" aria-labelledby="atlas-filters-title">
+  <h2 id="atlas-filters-title" data-i18n="Atlas filters">Atlas filters</h2>
+  <div class="species" role="group" aria-label="Species" data-i18n-aria-label="Species"><button type="button" id="mouse" aria-pressed="true" data-i18n="Mouse">Mouse</button><button type="button" id="human" aria-pressed="false" data-i18n="Human">Human</button></div>
+  <label id="model-wrap" hidden><span data-i18n="Model">Model</span><select id="model"></select></label>
+  <label id="tissue-wrap" hidden><span data-i18n="Tissue">Tissue</span><select id="tissue"></select></label>
+  <label id="cohort-wrap" hidden><span data-i18n="Cohort">Cohort</span><select id="cohort"></select></label>
+  <label id="major-wrap" hidden><span data-i18n="Major cell type">Major cell type</span><select id="major"></select></label>
+  <label id="detail-wrap" hidden><span data-i18n="Detailed cell type">Detailed cell type</span><select id="detail"></select></label>
+  <button id="reset" class="reset" type="button" data-i18n="Reset filters">Reset filters</button>
+ </section>
+ <section id="human-program-panel" hidden aria-labelledby="human-program-title">
+  <h2 id="human-program-title" data-i18n="GEP colouring">GEP colouring</h2>
+  <label><span data-i18n="Cell lineage">Cell lineage</span><select id="human-program-lineage"></select></label>
+  <label><span data-i18n="Gene expression program">Gene expression program</span><select id="human-program-choice"></select></label>
+  <p id="gep-controls-hint" data-i18n="These controls choose the colouring layer. Use Atlas filters to select cells.">These controls choose the colouring layer. Use Atlas filters to select cells.</p>
+  <p id="human-program-scope" hidden data-i18n="Cell-level scores for all 30 primary GEPs are available for eligible cells in the discovery cohort. Unscored cells should not be interpreted as having zero programme activity.">Cell-level scores for all 30 primary GEPs are available for eligible cells in the discovery cohort. Unscored cells should not be interpreted as having zero programme activity.</p>
+  <p id="human-program-coverage" role="status"></p>
+  <p id="human-program-message" role="status" hidden></p>
+ </section>
+ <div id="status" class="status" role="status" aria-live="polite" data-i18n="Loading the atlas viewer…">Loading the atlas viewer…</div>
+ <section class="workspace">
+  <article class="card mapcard"><header class="plothead"><div><h2 id="plot-title" data-i18n="Cell distribution">Cell distribution</h2><p id="filter-note"></p></div><label id="color-wrap" hidden><span data-i18n="Color by">Color by</span><select id="color"><option value="major" data-i18n="Major cell type">Major cell type</option><option value="detail" data-i18n="Detailed cell type">Detailed cell type</option></select></label></header>
+   <div id="canvas-wrap" class="canvas-wrap" hidden><canvas id="map" aria-label="UMAP of cell density and dominant cell types" data-i18n-aria-label="UMAP of cell density and dominant cell types" role="img"></canvas><output id="celltip" hidden></output></div>
+   <div class="original" id="original" hidden><a id="original-link"><img id="original-image" alt="Figure 2 reference panel: mouse detailed cell types" decoding="async"></a><p><span data-i18n="Figure 2 reference panel: detailed cell types">Figure 2 reference panel: detailed cell types</span> <a id="original-large" data-i18n="Open larger image">Open larger image</a></p></div>
+   <div class="empty" id="empty"><strong id="empty-title" data-i18n="Interactive coordinates are unavailable">Interactive coordinates are unavailable</strong><p id="empty-desc" data-i18n="Cell distribution requires the frozen coordinates and cell annotations.">Cell distribution requires the frozen coordinates and cell annotations.</p></div>
+   <div class="original-toggle" id="toggle-wrap" hidden><button id="toggle-original" type="button" data-i18n="View the Figure 2 reference panel">View the Figure 2 reference panel</button></div>
+   <div class="caption" id="caption" hidden data-i18n="Light gray shows all plotted cells for this species. Grid colors identify the most frequent type among the selected cells in each bin. Color intensity follows the selected count. Dark gray marks ties. Select a legend entry to focus on one type.">Light gray shows all plotted cells for this species. Grid colors identify the most frequent type among the selected cells in each bin. Color intensity follows the selected count. Dark gray marks ties. Select a legend entry to focus on one type.</div>
+  </article>
+  <aside class="card legendcard"><header><h2 data-i18n="Cell counts">Cell counts</h2><div class="numbers"><div><span data-i18n="Selected cells">Selected cells</span><strong id="selected-n">—</strong></div><div><span data-i18n="Plotted cells">Plotted cells</span><strong id="total-n">—</strong></div></div><small id="input-note"></small><small id="atlas-data-version"></small></header><div class="leghead"><h3 data-i18n="Legend">Legend</h3><span id="legend-count"></span></div><div id="legend" class="legend"></div></aside>
+ </section>
+ <footer data-i18n="The human and mouse maps use their respective Figure 2 coordinates. Filtering keeps the species-specific axis ranges fixed. Counts refer to individual cells.">The human and mouse maps use their respective Figure 2 coordinates. Filtering keeps the species-specific axis ranges fixed. Counts refer to individual cells.</footer>
+</main>
+</body></html>

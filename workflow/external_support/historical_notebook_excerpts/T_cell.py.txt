@@ -1,0 +1,127 @@
+# T_cell external-support production excerpts
+# Source notebook filename: 07human_t0911.ipynb
+# Source notebook SHA256: 5673e53bd3383fa4204d26ff7232e415d7f9249ba3ba6f34b69604e09d30ad4c
+# Physical cell and within-cell line numbers are 1-based.
+# Code selections depend on the earlier notebook state. Stored outputs are omitted.
+
+# C030 L533–570, archived execution count 38
+        top50_map.loc[
+            (
+                top50_map[
+                    "GEP"
+                ]
+                ==
+                gep
+            )
+            &
+            (
+                top50_map[
+                    "mapping_status"
+                ]
+                ==
+                "unique"
+            )
+        ]
+        .copy()
+    )
+
+
+    cols50 = (
+        x50[
+            "external_col_idx"
+        ]
+        .astype(int)
+        .to_numpy()
+    )
+
+
+    j50 = (
+        score_to_idx[
+            f"{gep}_Top50_rank1500"
+        ]
+    )
+
+
+    membership[
+
+# C030 L1341–1420, archived execution count 38
+sample_scores = (
+    cell_score_table
+    .groupby(
+        [
+            "dataset",
+            "patient_id",
+            "patient_uid",
+            "sample_uid",
+        ],
+        observed=True
+    )[ALL_AGG_COLS]
+    .median()
+    .reset_index()
+)
+
+
+print(
+    "\nSample score table:",
+    sample_scores.shape
+)
+
+
+# ============================================================
+# 16. Patient medians
+#
+# Two tables:
+#
+# A. global_patient_scores
+#    one row / biological patient
+#    → PRIMARY pooled patient correlation
+#
+# B. dataset_patient_scores
+#    one row / dataset × patient
+#    → dataset-level replication
+# ============================================================
+
+global_patient_scores = (
+    sample_scores
+    .groupby(
+        [
+            "patient_id",
+            "patient_uid",
+        ],
+        observed=True
+    )[ALL_AGG_COLS]
+    .median()
+    .reset_index()
+)
+
+
+dataset_patient_scores = (
+    sample_scores
+    .groupby(
+        [
+            "dataset",
+            "patient_id",
+            "patient_uid",
+        ],
+        observed=True
+    )[ALL_AGG_COLS]
+    .median()
+    .reset_index()
+)
+
+
+print(
+    "Unique global patients:",
+    global_patient_scores[
+        "patient_uid"
+    ].nunique()
+)
+
+
+print(
+    "Dataset × patient rows:",
+    dataset_patient_scores.shape[0]
+)
+
+
+# ============================================================

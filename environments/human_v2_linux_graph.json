@@ -1,0 +1,35 @@
+{
+  "versions": {
+    "anndata": "0.12.19",
+    "scanpy": "1.10.4",
+    "umap-learn": "0.5.7",
+    "pynndescent": "0.5.13",
+    "numpy": "2.0.2",
+    "scipy": "1.15.0",
+    "numba": "0.60.0",
+    "scikit-learn": "1.5.2"
+  },
+  "nearest_neighbors_call": {
+    "use_rep": "X_scVI",
+    "n_neighbors": 40,
+    "metric": "cosine",
+    "random_state": 42
+  },
+  "umap_call": {
+    "min_dist": 0.5,
+    "spread": 1.0,
+    "random_state": 42
+  },
+  "stored_neighbors_params": {
+    "n_neighbors": 40,
+    "method": "umap",
+    "random_state": 42,
+    "metric": "cosine",
+    "use_rep": "X_scVI"
+  },
+  "stored_umap_params": {
+    "a": 0.5830300203414425,
+    "b": 1.3341669924314914,
+    "random_state": 42
+  }
+}

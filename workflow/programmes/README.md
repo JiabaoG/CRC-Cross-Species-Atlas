@@ -1,0 +1,5 @@
+# Programmes and functional evidence
+
+The fixed lineage order is TAM, fibroblast, epithelial, T cell, B cell, endothelial. Historical selected K values are 16, 7, 16, 13, 7, 6, respectively. The methods and roles in `config/` identify the documented lineage-specific rules and unresolved fields. They are reference tables rather than replacement discovery code. Use the frozen membership, weights and retained programme catalogue from the companion data record. B-cell ranks and weights have the documented archival scope.
+
+The runnable TAM enrichment component handles three contextual programmes. Pass an authorised original input bundle with its checksummed config and files. The reference parameters preserve the ranking scope, gene-set versions, 1,000 permutations, seed 0, and size limits. The repository candidate ships neither GMT libraries nor the original source tables. The final Supplementary Figure 3 uses the frozen 51-programme evidence instead of recomputing enrichment during plotting.

@@ -1,0 +1,317 @@
+<div id="atlas-shell" lang="en">
+  <header class="mast">
+    <div class="wrap mast-in">
+      <div class="wordmark"><span class="matrix-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span data-i18n="CRC Cross-Species Single-Cell Atlas">CRC Cross-Species Single-Cell Atlas</span></div>
+      <nav class="main-nav" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+        <a class="page-nav-link" id="home-model-tab" href="#model-explorer" aria-current="page" data-i18n="Model Explorer">Model Explorer</a>
+        <details class="atlas-menu" hidden>
+          <summary data-i18n="Single-cell atlas">Single-cell atlas</summary>
+          <div class="atlas-options">
+            <a href="umap/index.html?species=human" data-i18n="Human">Human</a>
+            <a id="crc-umap-open" href="umap/index.html?species=mouse" data-i18n="Mouse">Mouse</a>
+            <a id="crc-human-gep-home" href="umap/index.html?species=human&amp;panel=gep" data-i18n="Human GEP atlas">Human GEP atlas</a>
+          </div>
+        </details>
+        <button type="button" id="crc-program-matrix-open" aria-haspopup="dialog" hidden data-i18n="Program Matrix">Program Matrix</button>
+      </nav>
+      <nav class="resource-nav" aria-label="Resource information" data-i18n-aria-label="Resource information">
+        <a class="page-nav-link" id="home-methods-toggle" href="#data-and-methods" data-i18n="Data &amp; Methods">Data &amp; Methods</a>
+        <a class="page-nav-link" id="home-about-toggle" href="#about" data-i18n="About">About</a>
+        <div class="atlas-lang" role="group" aria-label="Language" data-i18n-aria-label="Language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button><span aria-hidden="true">|</span><button type="button" data-language="zh" aria-pressed="false">中文</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="model-scoring" data-resource-view="explorer" aria-labelledby="explorer-heading">
+    <div class="intro">
+      <div><h1 id="explorer-heading" tabindex="-1" data-i18n="CRC Cross-Species Single-Cell Atlas">CRC Cross-Species Single-Cell Atlas</h1><p class="subtitle" data-i18n="Human-referenced transcriptional programs across colorectal cancer mouse models">Human-referenced transcriptional programs across colorectal cancer mouse models</p><p data-i18n="Explore curated human and mouse colorectal cancer single-cell atlases, lineage-specific transcriptional programs, and model-level cross-species projection profiles.">Explore curated human and mouse colorectal cancer single-cell atlases, lineage-specific transcriptional programs, and model-level cross-species projection profiles.</p></div>
+      <div class="intro-metrics">
+        <dl class="atlas-size" aria-label="Atlas size" data-i18n-aria-label="Atlas size">
+          <div><dt data-i18n="Human cells">Human cells</dt><dd id="human-atlas-count">—</dd></div>
+          <div><dt data-i18n="Mouse cells">Mouse cells</dt><dd id="mouse-atlas-count">—</dd></div>
+        </dl>
+        <div class="stats" id="score-metrics" aria-label="Figure 6 dataset coverage" data-i18n-aria-label="Figure 6 dataset coverage" hidden>
+        <div><strong id="m-count">—</strong><span data-i18n="Model labels">Model labels</span></div>
+        <div><strong id="g-count">—</strong><span data-i18n="Cell lineages">Cell lineages</span></div>
+        <div><strong id="p-count">—</strong><span data-i18n="Primary GEPs">Primary GEPs</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="paper query-panel" aria-label="Model score query" data-i18n-aria-label="Model score query">
+      <div class="querybar" id="score-controls" hidden>
+        <div class="comparison"><span class="filter-label" id="compare-label" data-i18n="Comparison">Comparison</span>
+          <div class="mode-switch" role="group" aria-labelledby="compare-label"><button type="button" id="by-program" aria-pressed="true" data-i18n="Compare models">Compare models</button><button type="button" id="by-model" aria-pressed="false" data-i18n="Explore one model">Explore one model</button></div>
+        </div>
+        <div class="filter"><label for="lineage-select" data-i18n="Lineage">Lineage</label><select id="lineage-select"></select></div>
+        <div class="filter" id="program-field"><label for="program-select" data-i18n="Program">Program</label><select id="program-select"></select></div>
+        <div class="filter" id="model-field" hidden><label for="model-select" data-i18n="Model">Model</label><select id="model-select"></select></div>
+      </div>
+      <div class="statusline" role="status"><span class="status-dot" aria-hidden="true"></span><div><strong id="data-status">Checking data availability…</strong><small id="data-status-summary"></small></div></div>
+    </section>
+
+    <div class="workspace" id="score-workspace" hidden>
+      <section class="paper results" aria-labelledby="query-title">
+        <div class="card-heading"><div><h2 id="query-title">Results</h2><p id="query-caption"></p></div><span class="count-chip" id="result-count"></span></div>
+        <div class="table-scroll" id="result-table-scroll" tabindex="0" aria-label="Scrollable results" data-i18n-aria-label="Scrollable results">
+          <table class="data-table"><thead><tr><th id="row-heading" scope="col">Model</th><th scope="col"><span data-i18n="Score and unit">Score and unit</span><span class="heading-scale" id="table-scale"></span></th><th scope="col" data-i18n="Valid / source records">Valid / source records</th></tr></thead><tbody id="result-rows"></tbody></table>
+        </div>
+        <div class="table-foot" id="table-foot" hidden><span id="table-range"></span><button type="button" id="table-more" aria-controls="result-table-scroll">Show more models</button></div>
+      </section>
+      <aside class="paper detail" aria-labelledby="detail-title">
+        <div class="detail-top"><span class="kicker" data-i18n="Selected model and program">Selected model and program</span><div class="detail-heading"><h2 id="detail-title">—</h2><p id="detail-sub"></p></div></div>
+        <div class="readout">
+          <span class="label" id="score-label" data-i18n="Program score">Program score</span>
+          <div class="score-line"><div id="score-value">—</div><div id="score-scale"></div></div>
+          <div class="score-track" id="score-track" aria-hidden="true"><i id="score-dot"></i></div>
+          <div class="scale-ticks" id="scale-ticks"></div><p class="small score-reading"><strong data-i18n="How to read this score">How to read this score</strong> <span id="scale-explainer"></span></p>
+        </div>
+        <p class="small model-source" hidden id="model-source-line"><strong data-i18n="Model data source">Model data source</strong> <span id="model-source-value"></span></p>
+        <div class="record-message" id="reason-box" hidden><h3 id="reason-title"></h3><p id="reason"></p></div>
+        <div class="denom"><h3 data-i18n="Sample record coverage">Sample record coverage</h3><div class="countstrip"><div><b id="source-n">—</b><span data-i18n="Source records">Source records</span></div><div><b id="eligible-n">—</b><span data-i18n="Eligible records">Eligible records</span></div><div><b id="valid-n">—</b><span data-i18n="Valid scores">Valid scores</span></div></div></div>
+        <nav class="detail-atlas" aria-labelledby="detail-atlas-heading" hidden>
+          <h3 id="detail-atlas-heading" data-i18n="View in UMAP">View in UMAP</h3>
+          <div class="detail-atlas-links">
+            <a id="crc-mouse-distribution" hidden><span data-i18n="Mouse cell distribution">Mouse cell distribution</span><span aria-hidden="true">→</span></a>
+            <a id="crc-gep-umap" hidden><span data-i18n="Mouse GEP">Mouse GEP</span><span aria-hidden="true">→</span></a>
+            <a id="crc-human-gep-detail" hidden><span data-i18n="Same GEP in human">Same GEP in human</span><span aria-hidden="true">→</span></a>
+          </div>
+      </nav>
+        <details class="program-info" id="program-info">
+          <summary data-i18n="Program Information">Program Information</summary>
+          <dl class="program-facts">
+            <div><dt data-i18n="Frozen programme label">Frozen programme label</dt><dd id="program-frozen-label">Not available</dd></div>
+            <div><dt data-i18n="Mouse scoring signature">Mouse scoring signature</dt><dd id="program-signature">Not available</dd></div>
+            <div><dt data-i18n="Representative genes (first five of the human top 50)">Representative genes (first five of the human top 50)</dt><dd id="program-genes">Not available</dd></div>
+            <div><dt data-i18n="Functional evidence version">Functional evidence version</dt><dd id="program-evidence-version">Not available</dd></div>
+          </dl>
+          <table class="program-support">
+            <thead><tr><th scope="col" data-i18n="Functional category">Functional category</th><th scope="col" data-i18n="Type of functional support">Type of functional support</th></tr></thead>
+            <tbody id="program-support-rows"><tr><td>Not available</td><td>Not available</td></tr></tbody>
+          </table>
+          <p class="small" id="program-evidence-coverage" hidden></p>
+        </details>
+        <details class="version" id="score-version"><summary data-i18n="Scoring version and exact value">Scoring version and exact value</summary><dl><dt data-i18n="Calibration version">Calibration version</dt><dd id="version-value"></dd><dt data-i18n="Exact summary value">Exact summary value</dt><dd id="exact-value"></dd></dl></details>
+      </aside>
+    </div>
+    <footer><span data-i18n="Figure 6 · Tissue scope uses the source Tumor label. Coverage is counted in sample records.">Figure 6 · Tissue scope uses the source Tumor label. Coverage is counted in sample records.</span><span data-i18n="Summary unit · Model × lineage × program">Summary unit · Model × lineage × program</span></footer>
+  </main>
+  <main class="wrap resource-page" data-resource-view="methods" id="home-methods" aria-labelledby="home-methods-heading" hidden>
+    <h1 id="home-methods-heading" tabindex="-1" data-i18n="Data &amp; Methods">Data &amp; Methods</h1>
+    <p class="resource-lead" data-i18n="Atlas coverage, human-reference scoring, validation and data access.">Atlas coverage, human-reference scoring, validation and data access.</p>
+
+    <section class="resource-section paper" aria-labelledby="methods-overview">
+      <h2 id="methods-overview" data-i18n="Atlas overview">Atlas overview</h2>
+      <dl class="method-grid resource-metrics">
+        <div><dt data-i18n="Human atlas">Human atlas</dt><dd><strong>914,305</strong> <span data-i18n="cells across 25 dataset strata">cells across 25 dataset strata</span></dd></div>
+        <div><dt data-i18n="Mouse atlas">Mouse atlas</dt><dd><strong>315,460</strong> <span data-i18n="cells across 76 sample records">cells across 76 sample records</span></dd></div>
+      </dl>
+      <p data-i18n="The human map uses the frozen Human V2 coordinates and annotations (311,474 Discovery and 602,831 External cells). The mouse map uses the final Figure 2 coordinates and annotations. Figure 2 reference panels can be opened in the single-cell atlas.">The human map uses the frozen Human V2 coordinates and annotations (311,474 Discovery and 602,831 External cells). The mouse map uses the final Figure 2 coordinates and annotations. Figure 2 reference panels can be opened in the single-cell atlas.</p>
+      <p data-i18n="The portal’s human clinical MMR layer covers only the Discovery cohort. Human and mouse per-cell GEP layers retain their original scores on verified matching cells. Figure 6c uses a separate, model-level score.">The portal’s human clinical MMR layer covers only the Discovery cohort. Human and mouse per-cell GEP layers retain their original scores on verified matching cells. Figure 6c uses a separate, model-level score.</p>
+      <ul class="resource-links">
+        <li><a href="#human-dataset-catalogue" data-i18n="Human dataset catalogue">Human dataset catalogue</a></li>
+        <li><a href="#mouse-model-catalogue" data-i18n="Mouse model catalogue">Mouse model catalogue</a></li>
+      </ul>
+    </section>
+
+    <section class="resource-section paper" aria-labelledby="methods-catalogue">
+      <h2 id="methods-catalogue" data-i18n="GEP catalogue">GEP catalogue</h2>
+      <dl class="method-grid resource-metrics programme-metrics">
+        <div><dt data-i18n="Candidate programmes">Candidate programmes</dt><dd><strong>65</strong></dd></div>
+        <div><dt data-i18n="Retained programmes">Retained programmes</dt><dd><strong>51</strong></dd></div>
+        <div><dt data-i18n="Primary GEPs">Primary GEPs</dt><dd><strong>30</strong></dd></div>
+      </dl>
+      <p data-i18n="The 30 Primary gene expression programmes (GEPs) are the subset used for cross-species projection, spanning tumour-associated macrophages, fibroblasts, epithelial cells, T cells, B cells and endothelial cells.">The 30 Primary gene expression programmes (GEPs) are the subset used for cross-species projection, spanning tumour-associated macrophages, fibroblasts, epithelial cells, T cells, B cells and endothelial cells.</p>
+    </section>
+
+    <section class="resource-section paper" aria-labelledby="methods-workflow">
+      <h2 id="methods-workflow" data-i18n="Workflow">Workflow</h2>
+      <ol class="workflow-list">
+        <li data-i18n="Identify programmes within each lineage of the human Discovery cohort by consensus non-negative matrix factorisation (cNMF) and assess their repeatability and supporting evidence.">Identify programmes within each lineage of the human Discovery cohort by consensus non-negative matrix factorisation (cNMF) and assess their repeatability and supporting evidence.</li>
+        <li data-i18n="Map the programme genes to mouse orthologues using frozen lineage-specific gene backgrounds and signature definitions.">Map the programme genes to mouse orthologues using frozen lineage-specific gene backgrounds and signature definitions.</li>
+        <li data-i18n="Score mouse cells using the mapped signatures and lineage-specific rank scoring. Use the median cell score for each sample record.">Score mouse cells using the mapped signatures and lineage-specific rank scoring. Use the median cell score for each sample record.</li>
+        <li data-i18n="For each Primary GEP, subtract its fixed human Discovery patient reference median from the mouse record score and divide by the fixed robust scale to obtain rZ.">For each Primary GEP, subtract its fixed human Discovery patient reference median from the mouse record score and divide by the fixed robust scale to obtain rZ.</li>
+        <li data-i18n="For each model and programme, take the median of its finite calibrated sample-record scores with equal weight per contributing record.">For each model and programme, take the median of its finite calibrated sample-record scores with equal weight per contributing record.</li>
+      </ol>
+      <dl class="method-grid">
+        <div><dt data-i18n="Tissue scope">Tissue scope</dt><dd><span data-i18n="Figure 6 uses 63 of the 76 mouse sample records, selected by the source label">Figure 6 uses 63 of the 76 mouse sample records, selected by the source label</span> <code>Tumor</code><span data-i18n=". This group includes some premalignant lesions.">. This group includes some premalignant lesions.</span></dd></div>
+        <div><dt data-i18n="Record eligibility">Record eligibility</dt><dd data-i18n="Tumour-associated macrophages, fibroblasts, T cells, B cells and endothelial cells require at least 10 relevant scoring cells per record. Epithelial cells include all records with observed scores.">Tumour-associated macrophages, fibroblasts, T cells, B cells and endothelial cells require at least 10 relevant scoring cells per record. Epithelial cells include all records with observed scores.</dd></div>
+        <div><dt data-i18n="Sensitivity analysis">Sensitivity analysis</dt><dd data-i18n="All 30 Primary GEPs use fixed human-reference robust z-scores (rZ). Conditional percentiles are retained as a sensitivity analysis in Supplementary Figure 4.">All 30 Primary GEPs use fixed human-reference robust z-scores (rZ). Conditional percentiles are retained as a sensitivity analysis in Supplementary Figure 4.</dd></div>
+      </dl>
+    </section>
+
+    <section class="resource-section paper" aria-labelledby="methods-reproducibility">
+      <h2 id="methods-reproducibility" data-i18n="Reproducibility">Reproducibility</h2>
+      <p data-i18n="A representative end-to-end replay used frozen expression counts from the three BA tumour sample records (GSE280631), the frozen signatures and the fixed human reference parameters. It reproduced all 80 available sample-level rZ scores and all 30 BA model-level programme medians exactly against the frozen score tables.">A representative end-to-end replay used frozen expression counts from the three BA tumour sample records (GSE280631), the frozen signatures and the fixed human reference parameters. It reproduced all 80 available sample-level rZ scores and all 30 BA model-level programme medians exactly against the frozen score tables.</p>
+      <p data-i18n="This validation covers the three BA sample records. The largest absolute difference from the plotted Figure 6c values was 4.44 × 10⁻¹⁶.">This validation covers the three BA sample records. The largest absolute difference from the plotted Figure 6c values was 4.44 × 10⁻¹⁶.</p>
+    </section>
+
+    <section class="resource-section paper" aria-labelledby="methods-access">
+      <h2 id="methods-access" data-i18n="Data &amp; Code Access">Data &amp; Code Access</h2>
+      <dl class="method-grid">
+        <div><dt data-i18n="Upstream data repositories">Upstream data repositories</dt><dd><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE178341" data-i18n="NCBI GEO GSE178341">NCBI GEO GSE178341</a> · <a href="https://zenodo.org/records/17878122" data-i18n="Marteau et al. processed CRC atlas (Zenodo)">Marteau et al. processed CRC atlas (Zenodo)</a></dd></div>
+        <div><dt data-i18n="Project data repository">Project data repository</dt><dd data-i18n="The project deposit and its DOI will be listed once the release is confirmed.">The project deposit and its DOI will be listed once the release is confirmed.</dd></div>
+        <div><dt data-i18n="Project code repository">Project code repository</dt><dd data-i18n="The repository and archived code identifier will be listed once available.">The repository and archived code identifier will be listed once available.</dd></div>
+        <div><dt data-i18n="Downloads">Downloads</dt><dd data-i18n="The portal provides the aggregate Figure 6c model scores. Other data products remain subject to their applicable access conditions.">The portal provides the aggregate Figure 6c model scores. Other data products remain subject to their applicable access conditions.</dd></div>
+      </dl>
+      <p><a href="#methods-dictionary" data-i18n="View the Figure 6 data dictionary">View the Figure 6 data dictionary</a></p>
+      <h3 id="methods-dictionary" data-i18n="Data dictionary">Data dictionary</h3>
+      <p data-i18n="The table and download use the final Figure 6b/c Source Data. A sample record may differ from an independent animal.">The table and download use the final Figure 6b/c Source Data. A sample record may differ from an independent animal.</p>
+      <dl class="method-grid">
+        <div><dt data-i18n="Valid / source records">Valid / source records</dt><dd data-i18n="The numerator counts sample records with a finite calibrated score for this programme. The denominator counts the model’s source-labelled Tumor records with scoring input for the selected lineage, including records below the cell-count threshold. Records without scoring input for that lineage are excluded. A dash is shown for the numerator when no source records have scoring input for that lineage.">The numerator counts sample records with a finite calibrated score for this programme. The denominator counts the model’s source-labelled Tumor records with scoring input for the selected lineage, including records below the cell-count threshold. Records without scoring input for that lineage are excluded. A dash is shown for the numerator when no source records have scoring input for that lineage.</dd></div>
+        <div><dt data-i18n="Eligible records">Eligible records</dt><dd data-i18n="Source records that meet the lineage-specific scoring criterion.">Source records that meet the lineage-specific scoring criterion.</dd></div>
+        <div><dt data-i18n="Model score / availability">Model score / availability</dt><dd data-i18n="The model score is the full-precision median rZ for each model, lineage and programme. NA marks an unavailable score. Numeric zero is a finite value.">The model score is the full-precision median rZ for each model, lineage and programme. NA marks an unavailable score. Numeric zero is a finite value.</dd></div>
+        <div><dt data-i18n="Calibration version / missing reason">Calibration version / missing reason</dt><dd data-i18n="The download identifies the fixed calibration release and records the reason when a score is unavailable.">The download identifies the fixed calibration release and records the reason when a score is unavailable.</dd></div>
+      </dl>
+      <div id="methods-version-panel" hidden>
+        <h3 data-i18n="Figure 6 scoring versions">Figure 6 scoring versions</h3>
+        <dl class="method-versions" id="methods-versions"></dl>
+        <button type="button" id="download-figure6-scores" class="method-download" disabled data-i18n="Download Figure 6c model scores (TSV)">Download Figure 6c model scores (TSV)</button>
+      </div>
+    </section>
+
+    <section class="resource-section paper" id="human-dataset-catalogue" aria-labelledby="human-dataset-catalogue-heading">
+      <h2 id="human-dataset-catalogue-heading" data-i18n="Human dataset catalogue">Human dataset catalogue</h2>
+      <p data-i18n="Study-stratum totals from Supplementary Table 1.">Study-stratum totals from Supplementary Table 1.</p>
+      <details class="catalogue-details">
+        <summary data-i18n="View 25 human dataset strata">View 25 human dataset strata</summary>
+        <div class="catalogue-table-wrap" role="region" tabindex="0" aria-labelledby="human-dataset-catalogue-heading">
+          <table class="catalogue-table">
+            <thead><tr><th scope="col" data-i18n="Dataset stratum">Dataset stratum</th><th scope="col" data-i18n="Cohort">Cohort</th><th scope="col" data-i18n="Retained cells">Retained cells</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Pelka_2021_10Xv2</th><td><span data-i18n="Discovery cohort">Discovery cohort</span></td><td>129,128</td></tr>
+    <tr><th scope="row">Pelka_2021_10Xv2_CD45Pos</th><td><span data-i18n="Discovery cohort">Discovery cohort</span></td><td>103,227</td></tr>
+    <tr><th scope="row">Pelka_2021_10Xv3</th><td><span data-i18n="Discovery cohort">Discovery cohort</span></td><td>59,548</td></tr>
+    <tr><th scope="row">Pelka_2021_10Xv3_CD45Pos</th><td><span data-i18n="Discovery cohort">Discovery cohort</span></td><td>19,571</td></tr>
+    <tr><th scope="row">Borras_2023_KUL5_CD45Pos</th><td><span data-i18n="External cohort">External cohort</span></td><td>2,043</td></tr>
+    <tr><th scope="row">Chen_2024</th><td><span data-i18n="External cohort">External cohort</span></td><td>74,575</td></tr>
+    <tr><th scope="row">Guo_2022</th><td><span data-i18n="External cohort">External cohort</span></td><td>25,407</td></tr>
+    <tr><th scope="row">Ji_2024_CD14Pos</th><td><span data-i18n="External cohort">External cohort</span></td><td>14,590</td></tr>
+    <tr><th scope="row">Joanito_2022_KUL5</th><td><span data-i18n="External cohort">External cohort</span></td><td>18,045</td></tr>
+    <tr><th scope="row">Joanito_2022_SG1</th><td><span data-i18n="External cohort">External cohort</span></td><td>136,455</td></tr>
+    <tr><th scope="row">Joanito_2022_SG2</th><td><span data-i18n="External cohort">External cohort</span></td><td>36,568</td></tr>
+    <tr><th scope="row">Lee_2020_KUL3</th><td><span data-i18n="External cohort">External cohort</span></td><td>13,412</td></tr>
+    <tr><th scope="row">Lee_2020_SMC</th><td><span data-i18n="External cohort">External cohort</span></td><td>43,304</td></tr>
+    <tr><th scope="row">Li_2017</th><td><span data-i18n="External cohort">External cohort</span></td><td>96</td></tr>
+    <tr><th scope="row">Li_2023_10Xv3</th><td><span data-i18n="External cohort">External cohort</span></td><td>42,703</td></tr>
+    <tr><th scope="row">MUI_Innsbruck</th><td><span data-i18n="External cohort">External cohort</span></td><td>19,671</td></tr>
+    <tr><th scope="row">Qi_2022</th><td><span data-i18n="External cohort">External cohort</span></td><td>24,225</td></tr>
+    <tr><th scope="row">Qian_2020</th><td><span data-i18n="External cohort">External cohort</span></td><td>22,298</td></tr>
+    <tr><th scope="row">Qin_2023</th><td><span data-i18n="External cohort">External cohort</span></td><td>89,548</td></tr>
+    <tr><th scope="row">Wang_2021</th><td><span data-i18n="External cohort">External cohort</span></td><td>735</td></tr>
+    <tr><th scope="row">Wu_2024_CD66bPos</th><td><span data-i18n="External cohort">External cohort</span></td><td>801</td></tr>
+    <tr><th scope="row">Zhang_2018_CD3Pos</th><td><span data-i18n="External cohort">External cohort</span></td><td>4,808</td></tr>
+    <tr><th scope="row">Zhang_2020_10X_CD45Pos</th><td><span data-i18n="External cohort">External cohort</span></td><td>10,694</td></tr>
+    <tr><th scope="row">Zhang_2020_CD45Pos_CD45Neg</th><td><span data-i18n="External cohort">External cohort</span></td><td>4,870</td></tr>
+    <tr><th scope="row">Zheng_2022</th><td><span data-i18n="External cohort">External cohort</span></td><td>17,983</td></tr>
+            </tbody>
+            <tfoot><tr><th colspan="2" scope="row" data-i18n="Total">Total</th><td>914,305</td></tr></tfoot>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="resource-section paper" id="mouse-model-catalogue" aria-labelledby="mouse-model-catalogue-heading">
+      <h2 id="mouse-model-catalogue-heading" data-i18n="Mouse model catalogue">Mouse model catalogue</h2>
+      <p data-i18n="Model and atlas-stratum totals from Supplementary Table 2. The atlas includes four control strata alongside the 17 model labels used for scoring.">Model and atlas-stratum totals from Supplementary Table 2. The atlas includes four control strata alongside the 17 model labels used for scoring.</p>
+      <details class="catalogue-details">
+        <summary data-i18n="View 21 mouse atlas strata">View 21 mouse atlas strata</summary>
+        <div class="catalogue-table-wrap" role="region" tabindex="0" aria-labelledby="mouse-model-catalogue-heading">
+          <table class="catalogue-table">
+            <thead><tr><th scope="col" data-i18n="Model or atlas stratum">Model or atlas stratum</th><th scope="col" data-i18n="Source accession">Source accession</th><th scope="col" data-i18n="Sample records">Sample records</th><th scope="col" data-i18n="Retained cells">Retained cells</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ApcMin/+</th><td>GSE198758</td><td>1</td><td>2,143</td></tr>
+    <tr><th scope="row">ApcMin-p16cis</th><td>GSE213567</td><td>11</td><td>76,102</td></tr>
+    <tr><th scope="row">AV</th><td>GSE260801</td><td>11</td><td>23,238</td></tr>
+    <tr><th scope="row">Apc</th><td>GSE280631</td><td>4</td><td>17,582</td></tr>
+    <tr><th scope="row">AK</th><td>GSE280631</td><td>3</td><td>16,440</td></tr>
+    <tr><th scope="row">AKPTV</th><td>GSE260801</td><td>12</td><td>7,367</td></tr>
+    <tr><th scope="row">BA</th><td>GSE280631</td><td>3</td><td>9,993</td></tr>
+    <tr><th scope="row">BPNA</th><td>GSE307774</td><td>6</td><td>21,649</td></tr>
+    <tr><th scope="row">AOM-DSS (WT)</th><td>GSE198758</td><td>1</td><td>4,835</td></tr>
+    <tr><th scope="row">AOM-DSS (Flox)</th><td>GSE253907</td><td>1</td><td>15,597</td></tr>
+    <tr><th scope="row">ETBF-BLM</th><td>GSE249625</td><td>1</td><td>9,992</td></tr>
+    <tr><th scope="row">ETBF-BLM2</th><td>GSE249625</td><td>1</td><td>9,897</td></tr>
+    <tr><th scope="row">ETBF-MSH2KO</th><td>GSE249625</td><td>1</td><td>7,845</td></tr>
+    <tr><th scope="row">ETBF-Min</th><td>GSE249625</td><td>1</td><td>6,128</td></tr>
+    <tr><th scope="row">APKS</th><td>GSE198758</td><td>1</td><td>3,017</td></tr>
+    <tr><th scope="row">CT26</th><td>GSE306871</td><td>3</td><td>32,937</td></tr>
+    <tr><th scope="row">MC38</th><td><span data-i18n="In-house data. Public accession pending.">In-house data. Public accession pending.</span></td><td>2</td><td>18,277</td></tr>
+    <tr><th scope="row">Normal colon</th><td>GSE198758</td><td>1</td><td>4,889</td></tr>
+    <tr><th scope="row">ApcMin-p16cis adjacent tissue</th><td>GSE213567</td><td>4</td><td>10,020</td></tr>
+    <tr><th scope="row">Wild-type control (no-injection label)</th><td>GSE260801</td><td>4</td><td>5,039</td></tr>
+    <tr><th scope="row">Wild-type injection control</th><td>GSE260801</td><td>4</td><td>12,473</td></tr>
+            </tbody>
+            <tfoot><tr><th colspan="2" scope="row" data-i18n="Total">Total</th><td>76</td><td>315,460</td></tr></tfoot>
+          </table>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <main class="wrap resource-page" data-resource-view="about" id="home-about" aria-labelledby="home-about-heading" hidden>
+    <header class="resource-lead">
+      <h1 id="home-about-heading" tabindex="-1" data-i18n="About">About</h1>
+    </header>
+
+    <section class="resource-section" aria-labelledby="about-resource-heading">
+      <h2 id="about-resource-heading" data-i18n="About the resource">About the resource</h2>
+      <p data-i18n="The CRC Cross-Species Single-Cell Atlas is an interactive resource for exploring human and mouse colorectal cancer single-cell transcriptomes and human-reference gene expression programmes across mouse models.">The CRC Cross-Species Single-Cell Atlas is an interactive resource for exploring human and mouse colorectal cancer single-cell transcriptomes and human-reference gene expression programmes across mouse models.</p>
+      <p data-i18n="The resource integrates 914,305 human cells and 315,460 mouse cells and provides cross-species projection profiles for 30 primary gene expression programmes across six cell lineages and 17 mouse model labels.">The resource integrates 914,305 human cells and 315,460 mouse cells and provides cross-species projection profiles for 30 primary gene expression programmes across six cell lineages and 17 mouse model labels.</p>
+      <p data-i18n="The portal is designed to support the exploration of cellular heterogeneity, programme-specific comparisons and informed selection of mouse models for colorectal cancer research.">The portal is designed to support the exploration of cellular heterogeneity, programme-specific comparisons and informed selection of mouse models for colorectal cancer research.</p>
+      <dl class="about-meta">
+        <div data-about-field="analysis_visualization" hidden><dt data-i18n="Analysis and visualization">Analysis and visualization</dt><dd></dd></div>
+        <div data-about-field="research_guidance" hidden><dt data-i18n="Research supervision">Research supervision</dt><dd></dd></div>
+        <div data-about-field="research_unit" hidden><dt data-i18n="Research unit">Research unit</dt><dd></dd></div>
+      </dl>
+    </section>
+
+    <section class="resource-section" aria-labelledby="about-explore-heading">
+      <h2 id="about-explore-heading" data-i18n="Explore the atlas">Explore the atlas</h2>
+      <p data-i18n="Use Model Explorer to compare scores by programme or model. Program Matrix displays the fixed human-reference rZ for each model and programme alongside record coverage. The single-cell atlases provide UMAP views for cell types and programme scores.">Use Model Explorer to compare scores by programme or model. Program Matrix displays the fixed human-reference rZ for each model and programme alongside record coverage. The single-cell atlases provide UMAP views for cell types and programme scores.</p>
+      <ul class="resource-links">
+        <li><a href="#model-explorer" data-i18n="Model Explorer">Model Explorer</a></li>
+        <li><button type="button" class="resource-action" id="about-program-matrix" aria-haspopup="dialog" disabled data-i18n="Program Matrix">Program Matrix</button></li>
+        <li><a href="umap/index.html?species=human" data-i18n="Human Atlas">Human Atlas</a></li>
+        <li><a href="umap/index.html?species=mouse" data-i18n="Mouse Atlas">Mouse Atlas</a></li>
+      </ul>
+    </section>
+
+    <section class="resource-section" aria-labelledby="about-interpretation-heading">
+      <h2 id="about-interpretation-heading" data-i18n="Interpretation and limitations">Interpretation and limitations</h2>
+      <p data-i18n="Each model-level score describes a single transcriptional programme calibrated to its corresponding human reference. Evaluating overall model fidelity or matching a model to a clinical subgroup requires separate evidence.">Each model-level score describes a single transcriptional programme calibrated to its corresponding human reference. Evaluating overall model fidelity or matching a model to a clinical subgroup requires separate evidence.</p>
+      <dl class="method-grid">
+        <div>
+          <dt data-i18n="Model-level rZ">Model-level rZ</dt>
+          <dd data-i18n="A model-level rZ of zero places the summary score at the median of the corresponding human reference, regardless of the underlying level of programme activity.">A model-level rZ of zero places the summary score at the median of the corresponding human reference, regardless of the underlying level of programme activity.</dd>
+        </div>
+        <div>
+          <dt data-i18n="Raw per-cell scores">Raw per-cell scores</dt>
+          <dd data-i18n="A raw score of zero is a finite value on the original species-specific scale. Missing scores and cells outside the scoring roster are reported separately.">A raw score of zero is a finite value on the original species-specific scale. Missing scores and cells outside the scoring roster are reported separately.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="resource-section" aria-labelledby="about-citation-heading">
+      <h2 id="about-citation-heading" data-i18n="Citation">Citation</h2>
+      <p data-i18n="The publication citation and project DOI are pending.">The publication citation and project DOI are pending.</p>
+    </section>
+
+    <section class="resource-section" aria-labelledby="about-contact-heading">
+      <h2 id="about-contact-heading" data-i18n="Contact">Contact</h2>
+      <p data-i18n="Project contact details are pending confirmation.">Project contact details are pending confirmation.</p>
+    </section>
+
+    <section class="resource-section" aria-labelledby="about-version-heading">
+      <h2 id="about-version-heading" data-i18n="Resource version">Resource version</h2>
+      <dl class="method-grid">
+        <div><dt data-i18n="Human atlas">Human atlas</dt><dd data-i18n="Human V2 frozen coordinates and annotations">Human V2 frozen coordinates and annotations</dd></div>
+        <div><dt data-i18n="Mouse atlas">Mouse atlas</dt><dd data-i18n="Final Figure 2 frozen coordinates and annotations">Final Figure 2 frozen coordinates and annotations</dd></div>
+        <div><dt data-i18n="Model scoring release">Model scoring release</dt><dd><code>fixed_human_reference_rZ_all30_20261126</code></dd></div>
+      </dl>
+      <p><a href="#data-and-methods" data-i18n="Data &amp; Methods">Data &amp; Methods</a></p>
+    </section>
+  </main>
+
+</div>

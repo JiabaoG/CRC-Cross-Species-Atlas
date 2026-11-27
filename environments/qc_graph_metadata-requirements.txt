@@ -1,0 +1,6 @@
+# Local adapter test environment; this is not a 57-batch fitting lock.
+anndata==0.12.4
+scanpy==1.11.5
+pandas==2.2.3
+numpy==2.2.6
+scipy==1.15.3

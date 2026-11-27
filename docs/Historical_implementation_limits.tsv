@@ -1,0 +1,9 @@
+requested_stage	recovered	unresolved_or_manual
+Human and Mouse QC	Matched Human gates plus archived executed dataset-specific Mouse scripts and fragments	Missing historical raw inputs and independently verified full cohort-level chains.
+Mouse 57-batch scVI	Frozen metrics, checkpoint digest, and neighbour/UMAP producer	Executable fit invocation, fit software/selection settings and direct checkpoint-to-X_scVI evidence unavailable.
+cNMF	Bound producer cells for six lineage pipelines	Notebooks depend on earlier state, full approved stacks and source cohorts; the matching method differs by lineage.
+Main and detailed annotation	Human harmonisation and specific Mouse mapping and display logic	Some sequential label choices rely on author cluster assignments and archived state.
+Figure 4 external support	Earlier 27 non-B producers plus B validation and final V2 assembly evidence	Controlled inputs required; V2 carried forward 21 frozen non-B plots. Does not establish a fresh 30-GEP replay.
+Retained pathway evidence	Frozen 51 and 171 branch consistency, original enrichment fragments and three-GEP TAM runner	Full original web/library releases and archived dependencies not openly bundled; no re-enrichment claimed.
+Orthologue generation	Historical table-reading, one-to-one filtering and effective order recovery	Precise MGI release and complete authoritative input file remain unbound.
+Article figure generation	Source-data and plotting/patch entries, plus manual operations indexed	Final manual artwork and inherited composite/layout PDFs are separate assets.

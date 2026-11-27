@@ -1,0 +1,6 @@
+# Versions used to run the release-candidate figure tests with Python 3.12.14.
+pdfplumber==0.11.9
+Pillow==13.0.0
+reportlab==4.4.9
+pypdf==6.21.4
+pypdfium2==5.13.0

@@ -1,0 +1,239 @@
+{
+  "matrix_shape": [
+    315460,
+    18796
+  ],
+  "matrix_file_bytes": 5117351861,
+  "matrix_slot": "X",
+  "matrix_SHA256_historical": "7124305a6889836c1661f82dc97a8f227ce2a3e25278ba40dca689248eda5108",
+  "rank_cutoff": 1500,
+  "reference_version": "fixed_human_reference_rZ_all30_20261126",
+  "feature_axis": "data/features/mouse/mouse_gene_axis_18796.tsv.gz",
+  "references": "data/scores/Fixed_human_reference_parameters.tsv",
+  "top50_membership": "data/orthology/Primary_top50_orthologue_membership.tsv",
+  "model_mapping": "data/scores/Figure6_model_mapping.tsv",
+  "lineages": {
+    "TAM": {
+      "programmes": [
+        "GEP2",
+        "GEP3",
+        "GEP4",
+        "GEP5",
+        "GEP6",
+        "GEP7",
+        "GEP8",
+        "GEP9",
+        "GEP11"
+      ],
+      "background": "data/orthology/TAM/effective_shared_background.tsv",
+      "signatures": "data/orthology/TAM/effective_program_definitions.tsv",
+      "background_size": 13565,
+      "score_version": "TAM_tieaware_candidate_v1__f1ceeadc6aec8b5a",
+      "min_mouse_cells": 10,
+      "scoring_kernel": "TIED_ORDINAL_WEIGHTS_MEAN",
+      "background_feature_indices_SHA256": "71ed3576ce5b7356e4aff9b64ff97159042df4f449441d8da2656fa169af00e4"
+    },
+    "Fibroblast": {
+      "programmes": [
+        "GEP1",
+        "GEP2",
+        "GEP3",
+        "GEP4",
+        "GEP5"
+      ],
+      "background": "data/orthology/Fibroblast/effective_shared_background.tsv",
+      "signatures": "data/orthology/Fibroblast/effective_program_definitions.tsv",
+      "background_size": 13561,
+      "score_version": "Fibroblast_deterministic_CSR_ordinal_candidate_v1__63be819e357743f5",
+      "min_mouse_cells": 10,
+      "scoring_kernel": "RC2_CSR_ORDINAL",
+      "background_feature_indices_SHA256": "a3fe9657ea7f2886600ce45e32245d954a03ea55e00089579ca61fccc2b0b74d"
+    },
+    "Epithelial": {
+      "programmes": [
+        "GEP2",
+        "GEP3",
+        "GEP10",
+        "GEP14"
+      ],
+      "background": "data/orthology/Epithelial/effective_shared_background.tsv",
+      "signatures": "data/orthology/Epithelial/effective_program_definitions.tsv",
+      "background_size": 13565,
+      "score_version": "Epithelial_deterministic_CSR_ordinal_candidate_v1__1bd530738968ddc2",
+      "min_mouse_cells": 1,
+      "scoring_kernel": "RC2_CSR_ORDINAL",
+      "background_feature_indices_SHA256": "71ed3576ce5b7356e4aff9b64ff97159042df4f449441d8da2656fa169af00e4"
+    },
+    "T_cell": {
+      "programmes": [
+        "GEP1",
+        "GEP2",
+        "GEP3",
+        "GEP4",
+        "GEP5",
+        "GEP6"
+      ],
+      "background": "data/orthology/T_cell/effective_shared_background.tsv",
+      "signatures": "data/orthology/T_cell/effective_program_definitions.tsv",
+      "background_size": 13561,
+      "score_version": "T_cell_deterministic_CSR_ordinal_candidate_v1__9ecf6e8cb4f62a15",
+      "min_mouse_cells": 10,
+      "scoring_kernel": "RC2_CSR_ORDINAL",
+      "background_feature_indices_SHA256": "a3fe9657ea7f2886600ce45e32245d954a03ea55e00089579ca61fccc2b0b74d"
+    },
+    "B_cell": {
+      "programmes": [
+        "GEP1",
+        "GEP3",
+        "GEP4"
+      ],
+      "background": "data/orthology/B_cell/effective_shared_background.tsv",
+      "signatures": "data/orthology/B_cell/effective_program_definitions.tsv",
+      "background_size": 13565,
+      "score_version": "mouse315460_TME_reviewed_v6_primary_run1__B_cell__0bd5b38fb3bb",
+      "min_mouse_cells": 10,
+      "scoring_kernel": "AVERAGE_RANK",
+      "background_feature_indices_SHA256": "71ed3576ce5b7356e4aff9b64ff97159042df4f449441d8da2656fa169af00e4"
+    },
+    "Endothelial": {
+      "programmes": [
+        "GEP1",
+        "GEP2",
+        "GEP3"
+      ],
+      "background": "data/orthology/Endothelial/effective_shared_background.tsv",
+      "signatures": "data/orthology/Endothelial/effective_program_definitions.tsv",
+      "background_size": 13561,
+      "score_version": "Endothelial_deterministic_CSR_ordinal_candidate_v1__473a3e803f6530bd",
+      "min_mouse_cells": 10,
+      "scoring_kernel": "RC2_CSR_ORDINAL",
+      "background_feature_indices_SHA256": "a3fe9657ea7f2886600ce45e32245d954a03ea55e00089579ca61fccc2b0b74d"
+    }
+  },
+  "frozen_files_sha256": {
+    "data/features/mouse/mouse_gene_axis_18796.tsv.gz": "6f024b6e0a1c1a065962f45f86e7fa9cae187eb09b495429e268bfbeffccf5ed",
+    "data/scores/Fixed_human_reference_parameters.tsv": "f90caa323e269b877b6fcae6185533e3e8df1be24bc2518d17920100ada9d980",
+    "data/orthology/Primary_top50_orthologue_membership.tsv": "7b5ffdc4f28e9249e3fe54992d289831eb7f899a8c8cf9479b9d624241a87f62",
+    "data/scores/Figure6_model_mapping.tsv": "341ba2c9f4ef556692880f23c92dff0c770f10be305a574c03ce964f96161c9b",
+    "data/orthology/TAM/effective_shared_background.tsv": "1bf2d8a827fb4dd81fff4101b05a4b066176ff15b989b60742de6820fc222c2b",
+    "data/orthology/TAM/effective_program_definitions.tsv": "9145968844f12094c3b25e1c07e0285eb1bc78c62e40d3acf9ea20dcb7632e33",
+    "data/orthology/Fibroblast/effective_shared_background.tsv": "f105391096df35e651f175738f562c26e6fc7a335b56a8f0ea713ef06baa4b73",
+    "data/orthology/Fibroblast/effective_program_definitions.tsv": "91cace3e9bc311a05fd3f728f8600b29a9a5976882a07669272b2d06cf515f0f",
+    "data/orthology/Epithelial/effective_shared_background.tsv": "5a19c09a05b98d307bbc4e8871be68eeca041e55a360bdced488afd0af379f72",
+    "data/orthology/Epithelial/effective_program_definitions.tsv": "aefe85b1c443b5e71837a5c4490c0168a1bb813aa2f5ca1d4f782070f7382574",
+    "data/orthology/T_cell/effective_shared_background.tsv": "f105391096df35e651f175738f562c26e6fc7a335b56a8f0ea713ef06baa4b73",
+    "data/orthology/T_cell/effective_program_definitions.tsv": "f2f0eaa315ba003ebea83b584f1fb4f249b1f0d9bd6e243424263fbb7fc41302",
+    "data/orthology/B_cell/effective_shared_background.tsv": "1bf2d8a827fb4dd81fff4101b05a4b066176ff15b989b60742de6820fc222c2b",
+    "data/orthology/B_cell/effective_program_definitions.tsv": "255b6c4471350ef9ad5437d19a4690080250e323a749ab0ddace3d6ebe364003",
+    "data/orthology/Endothelial/effective_shared_background.tsv": "5e2847ae62adabdbf6cdae64308f6f0c213150751261c48fab6cff464d076bf8",
+    "data/orthology/Endothelial/effective_program_definitions.tsv": "1d551eb41ff644d89c52ac37afba018b161d6b2bbbaaf2ebb4411aeaa8e159dc",
+    "data/atlas/mouse/mouse_sample_metadata_76.tsv": "5506edab0ff06e4685122e6e01fc29aac25ab0c42ed5888da21bed4212aad3db"
+  },
+  "validation_expected_sha256": {
+    "data/scores/Primary_fixed_rZ_sample_scores.tsv.gz": "b9d32ef58edae080de0e8f8def5ad8dd886f9d495c724440d966e551dd441919",
+    "data/scores/Primary_fixed_rZ_model_summary.tsv": "2a1eebda4c102882b342156537541dd91ffd3a1ba76619fd1b4dfd0c6b873dd6",
+    "data/figures/Figure6/Panel_b_primary_rZ_coverage.tsv": "445ba910c0d8155cf1818432076737e2f4743849174a6f6f4c47d0b495cdee28",
+    "data/figures/Figure6/Panel_c_primary_rZ_30GEP.tsv": "02b0c82c9815c84168d043baec3c3910084e31abc592802be6ecac8278aa1ddf"
+  },
+  "ordered_obs_SHA256_historical": "1a795ceb60cb28a861c3a0b8157a7581b78bf7baec44c9401bd9125eb1f930f7",
+  "ordered_var_SHA256_historical": "366f2c5ad80b4a0cb411d0c8302b05b048e5e094e69373c52702b73aa38b0df8",
+  "sample_group_fields": [
+    "dataset_uid",
+    "sample_uid",
+    "model_uid",
+    "tissue_status",
+    "treatment_status",
+    "condition",
+    "timepoint",
+    "implantation_site"
+  ],
+  "lineage_selection": {
+    "TAM": {
+      "include": {
+        "major_cell_type": [
+          "Myeloid"
+        ],
+        "detailed_cell_type": [
+          "Macrophage"
+        ],
+        "tissue_status": [
+          "Tumor"
+        ]
+      }
+    },
+    "Fibroblast": {
+      "include": {
+        "major_cell_type": [
+          "Stromal"
+        ],
+        "detailed_cell_type": [
+          "Fibroblast"
+        ]
+      }
+    },
+    "Epithelial": {
+      "include": {
+        "major_cell_type": [
+          "Epithelial"
+        ]
+      }
+    },
+    "T_cell": {
+      "include": {
+        "major_cell_type": [
+          "T_NK"
+        ],
+        "detailed_cell_type": [
+          "Activated CD4 T",
+          "Cycling CD8 T",
+          "Cytotoxic CD8-like T",
+          "TCF7+ CD8-like T",
+          "Treg"
+        ]
+      }
+    },
+    "B_cell": {
+      "include": {
+        "major_cell_type": [
+          "B_cell"
+        ],
+        "detailed_cell_type": [
+          "GC-like B",
+          "Naive/IgD B"
+        ]
+      }
+    },
+    "Endothelial": {
+      "include": {
+        "major_cell_type": [
+          "Endothelial"
+        ]
+      },
+      "exclude": {
+        "detailed_cell_type": [
+          "Unresolved",
+          "Unknown",
+          "unresolved",
+          "unknown",
+          "Unassigned",
+          "unassigned",
+          ""
+        ]
+      }
+    }
+  },
+  "sample_metadata": "data/atlas/mouse/mouse_sample_metadata_76.tsv",
+  "frozen_unknown_group_fields": {
+    "treatment_status": "UNKNOWN",
+    "condition": "UNKNOWN",
+    "timepoint": "UNKNOWN",
+    "implantation_site": "UNKNOWN"
+  },
+  "master_binding": {
+    "release_id": "crc_atlas_standardised_internal_20261127_v1",
+    "matrix_SHA256_frozen_original": "3788483f8f2e2ebd0659483bb2a53c04a8618bf19fea473aa7d5dcd38d190a34",
+    "matrix_file_bytes_frozen_original": 5121498616,
+    "scope": "full_mouse_internal_master"
+  },
+  "authoritative_roster_sha256": "c29243ac47b17f5cfdc1f4c355141ff06f18ea6df52fc013c72b043c93c9428a"
+}

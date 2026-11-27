@@ -1,0 +1,4 @@
+# Matplotlib CLI checks for archived dispatch, observed with Python 3.13.2 on macOS arm64.
+numpy==2.2.6
+pandas==2.2.3
+matplotlib==3.11.2

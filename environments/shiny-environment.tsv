@@ -1,0 +1,7 @@
+component	observed_version
+R	4.5.1
+shiny	1.13.0
+jsonlite	2.0.0
+digest	0.6.39
+htmltools	0.5.9
+httpuv	1.6.16

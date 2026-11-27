@@ -1,0 +1,61 @@
+.pm-entry,.pm-action,.pm-dialog select {
+  font: 600 14px/1.4 var(--atlas-font);
+  color:var(--atlas-ink); background:var(--atlas-white); border:1px solid var(--atlas-control); border-radius:6px; padding:6px 11px; cursor:pointer;
+}
+.pm-entry:hover,.pm-action:hover {background:var(--atlas-hover)}
+.pm-entry:focus-visible,.pm-dialog :focus-visible {outline:3px solid var(--atlas-focus);outline-offset:1px;z-index:4}
+.pm-dialog,.pm-dialog * {box-sizing:border-box}
+.pm-dialog {
+  position:fixed;inset:0;width:min(1380px,96vw);max-width:96vw;height:min(95vh,1120px);max-height:95vh;
+  margin:auto;padding:0;overflow:auto;background:var(--atlas-white);color:var(--atlas-ink);border:1px solid var(--atlas-line);border-radius:13px;
+  font:15px/1.45 var(--atlas-font);font-variant-numeric:lining-nums tabular-nums;
+}
+.pm-dialog::backdrop {background:rgba(17,17,17,.24)}
+.pm-dialog h2,.pm-dialog h3,.pm-dialog h4,.pm-dialog p {margin:0}
+.pm-head,.pm-section-head,.pm-controls,.pm-legends,.pm-inspect {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pm-head {position:sticky;top:0;z-index:5;justify-content:space-between;padding:13px 20px;background:var(--atlas-header);border-bottom:1px solid var(--atlas-line)}
+.pm-head-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pm-head h2 {font:650 clamp(18px,2.4vw,26px)/1.3 var(--atlas-font)}
+.pm-body {padding:14px 18px 22px;display:grid;gap:14px}
+.pm-controls label {display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;margin:0}
+.pm-dialog select {max-width:260px}
+.pm-card {padding:13px;background:var(--atlas-white);border:1px solid var(--atlas-line);border-radius:9px;min-width:0}
+.pm-card h3 {font-size:17px;font-weight:680}
+.pm-section-head {justify-content:space-between;margin-bottom:9px}
+.pm-section-head span,.pm-note,.pm-rank-table caption {font-size:12px;color:var(--atlas-ink)}
+.pm-scroll,.pm-rank-scroll {overflow:auto}
+.pm-scroll {max-height:510px;border:1px solid var(--atlas-line);background:white}
+.pm-table,.pm-rank-table {border-collapse:separate;border-spacing:0;width:100%;margin:0}
+.pm-table th,.pm-table td {padding:0;text-align:center}
+.pm-table thead th {background:var(--atlas-white);font-size:11px;color:var(--atlas-ink)}
+.pm-table .pm-group {border-bottom:1px solid var(--atlas-line);border-left:1px solid var(--atlas-line);white-space:nowrap}
+.pm-table .pm-frozen {position:sticky;left:0;z-index:2;min-width:137px;text-align:left;background:var(--atlas-white);padding:3px 8px;border-right:1px solid var(--atlas-line);font-size:12px;white-space:nowrap}
+.pm-table thead .pm-frozen {z-index:3}
+.pm-program,.pm-cell,.pm-model {appearance:none;cursor:pointer;border:0;background:transparent;color:inherit;font:inherit;border-radius:0;margin:0}
+.pm-program {padding:5px 2px;min-width:34px;font-size:10px;font-weight:650}
+.pm-program[aria-pressed=true] {background:var(--atlas-selected);color:var(--atlas-ink)}
+.pm-cell {width:100%;min-width:34px;height:23px;display:block;line-height:23px;font-size:10px;font-weight:670;color:var(--atlas-ink)}
+.pm-cell[aria-pressed=true] {outline:2px solid var(--atlas-ink);outline-offset:-3px}
+.pm-cell.pm-missing {background:#f4f4f4;color:#596168}
+.pm-legends {margin:12px 0 7px;gap:12px 25px}
+.pm-legend {display:grid;min-width:150px;gap:2px;font-size:11px}
+.pm-gradient {height:8px;border-radius:2px}
+.pm-ticks {display:flex;justify-content:space-between}
+.pm-na-key {font-size:12px;color:var(--atlas-ink)}
+.pm-inspect {border-left:4px solid var(--atlas-control);background:var(--atlas-white);padding:9px 12px}
+.pm-inspect h4 {font-size:14px}
+.pm-inspect p {font-size:13px;overflow-wrap:anywhere}
+.pm-inspect .pm-action {margin-left:auto}
+.pm-rank-table {font-size:13px}
+.pm-rank-table caption {text-align:left;caption-side:top;padding:6px 0 8px}
+.pm-rank-table th,.pm-rank-table td {padding:4px 8px;border-bottom:1px solid var(--atlas-line);text-align:left;white-space:nowrap}
+.pm-rank-table thead th {background:var(--atlas-white)}
+.pm-rank-table tbody th {font-weight:500}
+.pm-rank-table .pm-active {background:var(--atlas-selected)}
+.pm-model {text-decoration:underline;text-underline-offset:2px;padding:2px 0;text-align:left}
+.pm-dialog [hidden] {display:none !important}
+@media(max-width:630px){.pm-dialog {width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0}.pm-head,.pm-body {padding:10px}.pm-card {padding:8px}.pm-controls {gap:6px}.pm-inspect .pm-action {margin-left:0}}
+
+.pm-dialog select:hover, .pm-program:hover { background: var(--atlas-hover); }
+.pm-cell:hover { outline: 1px solid var(--atlas-ink); outline-offset: -2px; }
+.pm-cell[aria-pressed=true]:hover { outline-width: 2px; }

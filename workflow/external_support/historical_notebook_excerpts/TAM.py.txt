@@ -1,0 +1,160 @@
+# TAM external-support production excerpts
+# Source notebook filename: 04tam_1012.ipynb
+# Source notebook SHA256: ad4b39c417d8ba69f7bdc79db622cf6c5469ae850d845c253512e31a48d8fc94
+# Physical cell and within-cell line numbers are 1-based.
+# Code selections depend on the earlier notebook state. Stored outputs are omitted.
+
+# C004 L393–445, archived execution count 8
+
+    n_expressed = np.diff(
+        X.indptr
+    ).astype(np.int32)
+
+    n_rankweighted = np.zeros(
+        X.shape[0],
+        dtype=np.int32
+    )
+
+    for i in range(X.shape[0]):
+
+        a = X.indptr[i]
+        b = X.indptr[i + 1]
+
+        values = X.data[a:b]
+
+        if len(values) == 0:
+            continue
+
+        ranks = rankdata(
+            -values.astype(np.float64),
+            method="average"
+        )
+
+        w = np.maximum(
+            (RANK_TOP + 1 - ranks) / RANK_TOP,
+            0.0
+        )
+
+        weights[a:b] = w.astype(np.float32)
+
+        n_rankweighted[i] = int(
+            np.sum(w > 0)
+        )
+
+    rank_matrix = sparse.csr_matrix(
+        (
+            weights,
+            X.indices.copy(),
+            X.indptr.copy()
+        ),
+        shape=X.shape,
+        dtype=np.float32
+    )
+
+    scores = (
+        rank_matrix @ membership
+    ).toarray()
+
+    scores = (
+        scores / denominator[None, :]
+    )
+
+# C005 L82–179, archived execution count 9
+def study_program_correlations(patient_df, cohort_label):
+
+    result = []
+
+    for study, sub in patient_df.groupby(
+        "study_id", observed=True
+    ):
+        n = sub["patient_uid"].nunique()
+
+        for gep in PROGRAMS:
+
+            a = f"{gep}_exact_Top50_rank1500"
+            b = f"{gep}_exact_Rank51to100_rank1500"
+
+            record = {
+                "cohort": cohort_label,
+                "study_id": study,
+                "program": gep,
+                "n_patients": n,
+                "status": (
+                    "ELIGIBLE" if n >= MIN_STUDY_PATIENTS
+                    else "INSUFFICIENT_PATIENTS"
+                ),
+                "rho_nonoverlap": np.nan,
+                "rho_Top50_vs_depth": np.nan,
+                "rho_Rank51to100_vs_depth": np.nan,
+                "rho_depthPartial": np.nan
+            }
+
+            if n >= MIN_STUDY_PATIENTS:
+                x = sub[a].to_numpy(float)
+                y = sub[b].to_numpy(float)
+                z = sub[
+                    "n_background_genes_expressed"
+                ].to_numpy(float)
+
+                record["rho_nonoverlap"] = valid_rho(x, y)
+                record["rho_Top50_vs_depth"] = valid_rho(x, z)
+                record["rho_Rank51to100_vs_depth"] = valid_rho(y, z)
+                record["rho_depthPartial"] = (
+                    partial_spearman(x, y, z)
+                )
+
+                if not np.isfinite(
+                    record["rho_nonoverlap"]
+                ):
+                    record["status"] = "CONSTANT_OR_UNDEFINED"
+
+            result.append(record)
+
+    return pd.DataFrame(result)
+
+
+study_replication = study_program_correlations(
+    tam_patient_scores,
+    "ALL_M0"
+)
+
+study_replication.to_csv(
+    STAT_DIR / "TAM_K16_withinStudy_nonoverlap_v1.tsv",
+    sep="\t", index=False
+)
+
+summary_rows = []
+
+for gep in PROGRAMS:
+    sub = study_replication.loc[
+        (study_replication["program"] == gep)
+        & (study_replication["status"] == "ELIGIBLE")
+    ]
+
+    r = sub["rho_nonoverlap"].dropna()
+    partial = sub["rho_depthPartial"].dropna()
+
+    all_a = tam_patient_scores[
+        f"{gep}_exact_Top50_rank1500"
+    ]
+    all_b = tam_patient_scores[
+        f"{gep}_exact_Rank51to100_rank1500"
+    ]
+    all_depth = tam_patient_scores[
+        "n_background_genes_expressed"
+    ]
+
+    summary_rows.append({
+        "program": gep,
+        "role": (
+            "PRIMARY" if gep in PRIMARY_GEPS
+            else "CONTEXTUAL"
+        ),
+        "n_patients": len(tam_patient_scores),
+        "rho_allPatients": valid_rho(all_a, all_b),
+        "rho_Top50_vs_depth_allPatients":
+            valid_rho(all_a, all_depth),
+        "n_studies_evaluable": len(r),
+        "median_withinStudy_rho": (
+            r.median() if len(r) else np.nan
+        ),

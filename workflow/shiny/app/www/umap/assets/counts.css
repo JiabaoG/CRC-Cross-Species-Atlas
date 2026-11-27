@@ -1,0 +1,26 @@
+/* Give scientific counts one baseline across the macOS and browser font stacks. */
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem 1.3rem;
+  margin: 0.5rem 0;
+}
+.numbers > div { flex: 0 1 auto; }
+.numbers span { color: var(--muted, var(--atlas-ink)); font-size: 0.8rem; }
+.numbers strong, .legend button b, #input-note, #status {
+  font-family: var(--atlas-font);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+.numbers strong {
+  display: block;
+  font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.numbers .count-base strong { font-size: 1.05rem; font-weight: 550; }
+.numbers .count-base[hidden] { display: none !important; }
+.legend button b { white-space: nowrap; }

@@ -1,0 +1,29 @@
+/* Programme scoring uses the same panel for both species. */
+.gep-menu {display:none !important;}
+.gep-active #color-wrap, .gep-active .legendcard > .leghead, .gep-active #legend {display:none !important;}
+.gep-side {padding:16px 19px;border-bottom:1px solid var(--line,var(--atlas-line));color:var(--ink,var(--atlas-ink));}
+.gep-side:empty,.gep-side[hidden] {display:none;}
+.gep-side p,.gep-side small {color:var(--atlas-ink);overflow-wrap:anywhere;}
+.gep-side p {margin:7px 0;font-size:13px;}
+.gep-side h2 {font-size:20px;}
+.gep-side .gep-score-unit {margin:3px 0 10px;}
+.gep-stats {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;margin:10px 0;}
+.gep-stats dt,.gep-stats dd {margin:0;font-size:13px;}
+.gep-stats dd,.gep-ticks {font:600 13px/1.4 var(--atlas-font);font-variant-numeric:lining-nums tabular-nums;}
+.gep-stats dd {text-align:right;}
+.gep-ramp {border-radius:3px;height:12px;margin-top:12px;}
+.gep-ticks {display:flex;justify-content:space-between;margin:3px 0;}
+.gep-display-options {
+ display:flex;flex-wrap:wrap;gap:5px 16px;min-width:0;margin:13px 0 10px;
+ padding:7px 10px;border:1px solid var(--line,var(--atlas-line));border-radius:6px;
+}
+.gep-display-options legend {font-size:13px;font-weight:650;padding:0 4px;}
+.gep-display-choice {min-height:25px;font-size:12px;cursor:pointer;}
+.gep-display-choice input {margin:0;accent-color:var(--atlas-focus);}
+.gep-display-choice input:focus-visible {outline:2px solid var(--atlas-focus);outline-offset:2px;}
+.gep-technical {margin-top:10px;padding-top:8px;border-top:1px solid var(--line,var(--atlas-line));font-size:12px;}
+.gep-technical summary {cursor:pointer;font-weight:600;}
+.gep-technical ul {padding-left:16px;margin:6px 0 0;overflow-wrap:anywhere;}
+.gep-notice {position:absolute;inset:0;display:grid;place-content:center;padding:20px;text-align:center;
+ color:var(--muted,var(--atlas-ink));background:var(--atlas-white);font-size:14px;}
+.gep-notice[hidden]{display:none;}
