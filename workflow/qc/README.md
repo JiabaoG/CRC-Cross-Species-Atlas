@@ -1,6 +1,6 @@
-# Source QC and frozen roster
+# Source QC and reference cell roster
 
-The study combines author-processed Human source datasets and study-specific Mouse inputs. Preserve the source-level quality decisions, original measured feature space, and the frozen cell roster. The input preparation and standardisation stages validate and retain those keys.
+The study combines author-processed Human source datasets and study-specific Mouse inputs. Preserve the source-level quality decisions, original measured feature space, and the retained cell roster. The input preparation and standardisation stages validate and retain those keys.
 
 The archive contains cohort-specific loader and QC evidence. It does not establish a universal runnable QC entry point. For the 57-batch Mouse fit, the original fit invocation, exact environment and checkpoint-to-latent binding are incomplete. Use the accepted frozen Mouse result for figures or scoring. No substitute criteria or model re-fitting parameters are defined here.
 

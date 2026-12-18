@@ -1,6 +1,6 @@
-# Shiny code candidate
+# Interactive atlas application
 
-The application source is bound to the locally tested CRC Atlas Final Freeze v5. See `Source_binding.tsv` for the original and candidate hashes. The manuscript's fixed human-reference rZ model calibration is retained for all 30 Primary GEPs. The browser code for existing scientific views is included. Programme display labels and effective-signature summaries are left empty in the code-only tree pending a reviewed data binding. Code-only mode exposes no study payload.
+The application source is bound to the tested CRC Atlas implementation. See `Source_binding.tsv` for the source and repository file hashes. The manuscript's fixed human-reference rZ model calibration is retained for all 30 primary GEPs. The browser code for existing scientific views is included. Programme display labels and effective-signature summaries are left empty in the code-only tree pending a reviewed data binding. Code-only mode exposes no study payload.
 
 ## Use
 
@@ -15,9 +15,9 @@ CRC_SHINY_PAYLOAD_DIR="/absolute/path/to/approved/aggregate_payload" \
   Rscript workflow/shiny/launch.R 7410
 ```
 
-Keep the input directory private. Use the six-file versioned payload with `DEV_DATA_MANIFEST.json`, `coverage.tsv`, `programs.tsv`, `figure6.tsv`, `figure3_program_info.json`, `model_sources.tsv` and `homepage_about.json`. The manifest format is 1 and its `files` object must map exactly those six filenames to lowercase SHA256 digests. Startup checks each digest, the frozen key schema, missing positions and score scale/version. This interface consumes the bound model scores and performs no new scoring.
+Keep the input directory private. Use the six-file versioned payload with `DEV_DATA_MANIFEST.json`, `coverage.tsv`, `programs.tsv`, `figure6.tsv`, `figure3_program_info.json`, `model_sources.tsv` and `homepage_about.json`. The manifest format is 1 and its `files` object must map exactly those six filenames to lowercase SHA256 digests. Startup checks each digest, the recorded key schema, missing positions and score scale/version. This interface consumes the bound model scores and performs no new scoring.
 
-The application retains its loopback request checks for the aggregate payload. This code candidate contains no coordinates, cell scores, clinical payload, reference rasters, or study lookup tables from the browser bundle. Adding any of those resources requires a separately reviewed binding of the exact asset set and browser access. The local code-only candidate does not prepare an internet deployment.
+The application retains its loopback request checks for the aggregate payload. The code-only application contains no coordinates, cell scores, clinical payload, reference rasters, or study lookup tables from the browser bundle. Adding any of those resources requires a separately reviewed binding of the exact asset set and browser access. The instructions cover local use.
 
 ## Checks performed
 
