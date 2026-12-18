@@ -1,0 +1,20 @@
+{
+  "title": "CRC Cross-Species Single-Cell Atlas",
+  "creators": [
+    {
+      "name": "Guo, Jiabao"
+    }
+  ],
+  "description": "Analysis code accompanying the CRC Cross-Species Single-Cell Atlas manuscript. The repository documents human and mouse atlas processing, lineage-specific programme analysis, external support, orthologue mapping, cross-species scoring, calibration, model summaries and manuscript figure preparation. The companion data archive has reserved DOI 10.5281/zenodo.24578875. See the repository documentation for input requirements and reproducibility limitations.",
+  "license": "mit",
+  "upload_type": "software",
+  "access_right": "open",
+  "version": "v1.0.0",
+  "language": "eng",
+  "keywords": [
+    "colorectal cancer",
+    "single-cell RNA sequencing",
+    "cross-species atlas",
+    "gene expression programmes"
+  ]
+}
