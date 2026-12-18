@@ -104,6 +104,6 @@ The code-only application implements the verified atlas interface. The private b
 
 ## Citation and licence
 
-The original project code is distributed under the [MIT licence](LICENSE). Cite the companion data record and the corresponding software archive. The software archive DOI will be available after the Zenodo release is processed.
+The original project code is distributed under the [MIT licence](LICENSE). Cite the companion data record and the corresponding software archive. The archived software is available at [10.5281/zenodo.25386660](https://doi.org/10.5281/zenodo.25386660).
 
 External software and reference resources retain their own terms. The historical upstream CRC atlas code is referenced at [revision 82c15ecc](https://github.com/icbi-lab/crc-atlas/tree/82c15ecc2ea36baa0c4cffe8818bf58e21dcfc48), which carries the [BSD 3-Clause Clear licence](https://github.com/icbi-lab/crc-atlas/blob/82c15ecc2ea36baa0c4cffe8818bf58e21dcfc48/LICENSE). The upstream repository and dependency distributions are obtained separately. The environment records identify the external packages used in the recorded analyses. Data, reference gene sets and locally installed fonts remain subject to their applicable licences and access conditions.
