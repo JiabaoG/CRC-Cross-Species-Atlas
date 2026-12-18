@@ -6,7 +6,7 @@ This repository accompanies the colorectal cancer atlas manuscript. It binds ana
 
 ## Data access
 
-Use the study's approved companion inventory to obtain files by name, dimensions, version and SHA256. The approved data distribution record and code repository identifiers are pending. Access to one upstream input does not grant redistribution rights for the full atlas or its linked metadata.
+The companion data archive is reserved on Zenodo under DOI [10.5281/zenodo.24578875](https://doi.org/10.5281/zenodo.24578875). The record is awaiting publication. Its files and access conditions will be available through the record when released. Use the companion resource manifest to identify files by name, dimensions, version and SHA256. Access to upstream inputs and linked metadata remains subject to their applicable terms.
 
 | Use | Required resources |
 | --- | --- |
@@ -104,4 +104,6 @@ The code candidate follows the verified v5 interface. The private browser data a
 
 ## Citation and licence
 
-The project code licence, completed CITATION.cff and release identifiers await author confirmation. The analysis code, upstream data, external software and reference resources can have different terms.
+The project code licence, completed CITATION.cff and code release identifiers await author confirmation. Cite the exact code release and companion data record when available.
+
+External software and reference resources retain their own terms. The historical upstream CRC atlas code is referenced at [revision 82c15ecc](https://github.com/icbi-lab/crc-atlas/tree/82c15ecc2ea36baa0c4cffe8818bf58e21dcfc48), which carries the [BSD 3-Clause Clear licence](https://github.com/icbi-lab/crc-atlas/blob/82c15ecc2ea36baa0c4cffe8818bf58e21dcfc48/LICENSE). The upstream repository and dependency distributions are obtained separately. The environment records identify the external packages used in the recorded analyses. Data, reference gene sets and locally installed fonts remain subject to their applicable licences and access conditions.
